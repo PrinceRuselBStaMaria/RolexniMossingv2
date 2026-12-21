@@ -1,0 +1,8 @@
+.git
+.gitignore
+.env
+docker-compose.yml
+docker-compose.yaml
+docker
+*.log
+debug_output.txt

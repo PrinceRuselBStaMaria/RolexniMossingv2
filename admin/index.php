@@ -1,6 +1,6 @@
 <?php
 session_start();
-include '..\connection.php'; // Database connection
+include __DIR__ . '/../connection.php'; // Database connection
 
 
 $isAdminLoggedIn = isset($_SESSION['admin_user']);
