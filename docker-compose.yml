@@ -9,8 +9,8 @@ services:
       # Bind-mount so local edits are served immediately (overrides image copy)
       - ./:/var/www/html
     environment:
-      DB_HOST: db
-      DB_USER: root
+      DB_HOST: ${DB_HOST:-db}
+      DB_USER: ${DB_USER:-root}
       DB_PASSWORD: ${DB_PASSWORD:-secret}
       DB_NAME: ${DB_NAME:-rolex_ng_mahirap}
     depends_on:
