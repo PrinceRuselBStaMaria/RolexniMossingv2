@@ -18,7 +18,7 @@ function sendVerificationEmail($email, $token, &$mailError = null) {
     $mail = new PHPMailer(true);
     try {
         // Enable SMTP debugging
-        $mail->SMTPDebug = 2; // 2 = client and server messages
+        $mail->SMTPDebug = 0; // 2 = client and server messages
         $mail->Debugoutput = function($str, $level) {
             file_put_contents(__DIR__ . '/phpmailer_debug.log', $str . "\n", FILE_APPEND);
         };
