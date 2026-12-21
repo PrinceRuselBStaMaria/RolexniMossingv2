@@ -9,6 +9,12 @@ use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
 function sendVerificationEmail($email, $token, &$mailError = null) {
+    $mailUsername = getenv('MAIL_USERNAME') ?: '';
+    $mailPassword = getenv('MAIL_PASSWORD') ?: '';
+    if ($mailUsername === '' || $mailPassword === '') {
+        $mailError = 'Mail is not configured. Set MAIL_USERNAME and MAIL_PASSWORD in .env.';
+        return false;
+    }
     $mail = new PHPMailer(true);
     try {
         // Enable SMTP debugging
@@ -16,17 +22,17 @@ function sendVerificationEmail($email, $token, &$mailError = null) {
         $mail->Debugoutput = function($str, $level) {
             file_put_contents(__DIR__ . '/phpmailer_debug.log', $str . "\n", FILE_APPEND);
         };
-        //Server settings
+        //Server settings (from environment — see .env.example)
         $mail->isSMTP();
-        $mail->Host       = 'smtp.gmail.com';
+        $mail->Host       = getenv('MAIL_HOST') ?: 'smtp.gmail.com';
         $mail->SMTPAuth   = true;
-        $mail->Username   = 'shaasudesu@gmail.com'; // Your Gmail address
-        $mail->Password   = 'downnakatmgethma'; // Your 16-character App Password, no spaces
+        $mail->Username   = $mailUsername;
+        $mail->Password   = $mailPassword;
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-        $mail->Port       = 587;
+        $mail->Port       = (int)(getenv('MAIL_PORT') ?: 587);
 
         //Recipients
-        $mail->setFrom('your_new_gmail@gmail.com', 'PFRolex');
+        $mail->setFrom(getenv('MAIL_FROM_ADDRESS') ?: $mailUsername, getenv('MAIL_FROM_NAME') ?: 'PFRolex');
         $mail->addAddress($email);
 
         // Content

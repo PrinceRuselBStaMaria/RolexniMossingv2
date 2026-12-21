@@ -36,14 +36,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Send email
     $mail = new PHPMailer(true);
     try {
+        $mailUsername = getenv('MAIL_USERNAME') ?: '';
+        $mailPassword = getenv('MAIL_PASSWORD') ?: '';
+        if ($mailUsername === '' || $mailPassword === '') {
+            $_SESSION['error'] = 'Mail is not configured. Set MAIL_USERNAME and MAIL_PASSWORD in .env.';
+            header('Location: forgot_password.php');
+            exit();
+        }
         $mail->isSMTP();
-        $mail->Host = 'smtp.gmail.com';
+        $mail->Host = getenv('MAIL_HOST') ?: 'smtp.gmail.com';
         $mail->SMTPAuth = true;
-        $mail->Username = 'shaasudesu@gmail.com';
-        $mail->Password = 'downnakatmgethma';
+        $mail->Username = $mailUsername;
+        $mail->Password = $mailPassword;
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-        $mail->Port = 587;
-        $mail->setFrom('shaasudesu@gmail.com', 'PFRolex');
+        $mail->Port = (int)(getenv('MAIL_PORT') ?: 587);
+        $mail->setFrom(getenv('MAIL_FROM_ADDRESS') ?: $mailUsername, getenv('MAIL_FROM_NAME') ?: 'PFRolex');
         $mail->addAddress($email);
         $mail->isHTML(true);
         $mail->Subject = 'PFRolex Password Reset';
