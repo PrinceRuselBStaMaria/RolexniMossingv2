@@ -16,24 +16,42 @@
 ## ✨ Features
 
 * Secure **Login / Logout** (sessions, password hashing)
-* **User Dashboard** — view orders, cart, profile
-* **Add to Cart / Remove Item** — persistent cart (DB or session)
-* **Price Calculation** — item subtotal, tax, discounts, total
+* **Email Verification Before Login** — signup sends a verification link via PHPMailer; `verify.php` activates the account and `login.php` blocks unverified users
+* **Google reCAPTCHA v2 on Signup** — widget in the signup modal, verified server-side in `signup.php`
+* **Forgot / Reset Password Flow** — expiring (1-hour) reset tokens via `forgot_password.php` → `send_reset.php` → `reset_password.php` → `update_password.php`
+* **Add to Cart / Remove Item** — persistent cart in browser localStorage (`pfrolex_cart`), with running cart totals
+* **Product Details Modal** — loaded on demand via AJAX (`get_product_details.php`), no page reload
+* **AJAX Pagination + Gallery/List Toggle** — 6 products per page (`filter_products.php`, `pagination.js`) with a Gallery / List view switch (`filter.js`)
+* **Search & Filtering** — by product name, category, and tags
+* **New Arrivals Carousel** — Swiper 8 (`new-swiper` in `index.php`, initialized in `main.js`)
 * **Beautiful Homepage** — hero, featured products, mobile-first layout
-* **Dark Mode** toggle (CSS-based)
+* **Dark Mode** toggle (preference persisted in localStorage)
 * **Mobile View / Responsive** — works well on phones & tablets
-* **Item Query & Sorting** — search by name, filter by brand, sort by price/date/popularity
-* **Order Confirmation Email** using **PHPMailer**
-* Basic **admin view** for managing products and orders (dashboard)
+* **Admin — Order Management** — complete pending orders (`done_order.php` moves them from `orders.xml` to `sold.xml`) and a total payments summary (₱) of completed sales on the dashboard
+* **Admin — Product CRUD with Image Uploads** — add/edit/delete products including image uploads (`products.php`, `upload_product.php`, `update_product.php`, AJAX delete)
+* **Admin — Category Management** — create and delete categories and assign products to categories (`add_category.php`, `delete_category.php`, `ajax_*` endpoints)
+* **Admin — User Management** — view and delete registered accounts (`users.php`, `delete_user.php`)
 
 ---
 
 ## 🚀 Tech Stack
 
 * **Backend:** PHP (native)
-* **Database:** MySQL / MariaDB
+* **Database:** MySQL / MariaDB + XML files + browser localStorage (hybrid — see below)
 * **Frontend:** HTML, CSS (responsive + dark mode), JavaScript (sorting, search UI)
 * **Email:** PHPMailer
+
+---
+
+## 🗄️ Data Storage — Hybrid Architecture
+
+Data is deliberately split across three layers. MySQL/MariaDB does **not** hold the shop catalog or orders:
+
+| Layer | What lives there |
+|---|---|
+| **MySQL / MariaDB** (`rolex_ng_mahirap`) | **Accounts only**: `users` and `admins` tables (schema in `docker/init.sql`) |
+| **XML files** | `data.xml` — product catalog · `categories.xml` — product categories · `database/orders.xml` — pending orders (written by `placeorder.php`) · `database/sold.xml` — completed sales (an admin marking an order done moves it from `orders.xml` to `sold.xml`) |
+| **Browser localStorage** | Shopping cart (`pfrolex_cart`) and dark/light theme preference (`selected-theme`, `selected-icon`) — never sent to the server until checkout |
 
 ---
 
