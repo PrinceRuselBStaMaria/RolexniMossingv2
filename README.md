@@ -6,6 +6,9 @@
 ![HTML](https://img.shields.io/badge/HTML-ff6600?style=for-the-badge\&logo=html5\&logoColor=white)
 ![CSS](https://img.shields.io/badge/CSS-1572B6?style=for-the-badge\&logo=css3\&logoColor=white)
 
+<img width="1920" height="1080" alt="Landing_Page" src="https://github.com/user-attachments/assets/2acf405c-9cfb-4a8c-ab68-c158e4ab6364" />
+
+
 > A simple e-commerce demo for watches — secure login/logout, product browsing, add/remove from cart, price calculation, dashboard, responsive homepage with dark mode, product search & sorting, and email confirmations via PHPMailer. **Demo items only** (example names like “Rolex”) — for learning and testing only.
 
 ---
@@ -33,5 +36,7 @@
 * **Email:** PHPMailer
 
 ---
+
+<img width="1694" height="4207" alt="WholePage" src="https://github.com/user-attachments/assets/a5dfd00a-9d51-45a0-a37d-f28bc2269361" />
 
 ![Demo GIF](https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcmh5MWhzN2kzMmo4Zmt2MDl6eDNrdzE2dWw3dXV2emM5c2dyeWM2bCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/bPXKfpvkn9tQc/giphy.gif)
