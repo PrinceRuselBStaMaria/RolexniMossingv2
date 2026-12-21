@@ -4,22 +4,7 @@
     // Docker Compose passes the same variables in via docker-compose.yml.
     // Variables already set in the real environment take precedence over .env.
 
-    $envFile = __DIR__ . '/.env';
-    if (is_readable($envFile)) {
-        foreach (file($envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
-            $line = trim($line);
-            if ($line === '' || $line[0] === '#' || strpos($line, '=') === false) {
-                continue;
-            }
-            list($key, $value) = explode('=', $line, 2);
-            $key = trim($key);
-            $value = trim(trim($value), "\"'");
-            if ($key !== '' && getenv($key) === false) {
-                putenv("$key=$value");
-                $_ENV[$key] = $value;
-            }
-        }
-    }
+    require_once __DIR__ . '/env.php';
 
     $servername = getenv('DB_HOST');
     $username = getenv('DB_USER');

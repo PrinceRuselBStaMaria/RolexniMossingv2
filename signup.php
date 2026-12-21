@@ -50,7 +50,12 @@ function sendVerificationEmail($email, $token, &$mailError = null) {
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     // === reCAPTCHA validation with debug ===
-    $recaptchaSecret = '6Lctn0krAAAAAESLU3kNNqpArJ8y0DzVgxhfjq5h'; // Your real secret key from Google reCAPTCHA admin panel
+    $recaptchaSecret = getenv('RECAPTCHA_SECRET_KEY') ?: '';
+    if ($recaptchaSecret === '') {
+        $_SESSION['error'] = "CAPTCHA is not configured. Set RECAPTCHA_SITE_KEY and RECAPTCHA_SECRET_KEY in .env.";
+        header("Location: index.php");
+        exit();
+    }
     $recaptchaResponse = $_POST['g-recaptcha-response'] ?? '';
     $userIP = $_SERVER['REMOTE_ADDR'] ?? '';
     $verifyResponse = file_get_contents(
