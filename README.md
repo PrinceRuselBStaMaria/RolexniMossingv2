@@ -5,11 +5,12 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge\&logo=javascript\&logoColor=black)
 ![HTML](https://img.shields.io/badge/HTML-ff6600?style=for-the-badge\&logo=html5\&logoColor=white)
 ![CSS](https://img.shields.io/badge/CSS-1572B6?style=for-the-badge\&logo=css3\&logoColor=white)
+![XML](https://img.shields.io/badge/XML-3776AB?style=for-the-badge\&logo=xml\&logoColor=white)
 
 <img width="1920" height="1080" alt="Landing_Page" src="https://github.com/user-attachments/assets/2acf405c-9cfb-4a8c-ab68-c158e4ab6364" />
 
 
-> A simple e-commerce demo for watches — secure login/logout, product browsing, add/remove from cart, price calculation, dashboard, responsive homepage with dark mode, product search & sorting, and email confirmations via PHPMailer. **Demo items only** (example names like “Rolex”) — for learning and testing only.
+> A simple e-commerce demo for watches — secure login/logout with email verification, product browsing, add/remove from cart with running totals, admin dashboard, responsive homepage with dark mode, product search & filtering, and PHPMailer-powered verification/password-reset emails. **Demo items only** (example names like “Rolex”) — for learning and testing only.
 
 ---
 
@@ -38,8 +39,11 @@
 
 * **Backend:** PHP (native)
 * **Database:** MySQL / MariaDB + XML files + browser localStorage (hybrid — see below)
-* **Frontend:** HTML, CSS (responsive + dark mode), JavaScript (sorting, search UI)
-* **Email:** PHPMailer
+* **XML:** SimpleXML / DOMDocument for the catalog, categories, and orders files
+* **Frontend:** HTML, CSS (responsive + dark mode), JavaScript
+* **Libraries (CDN):** jQuery, Swiper 8, Boxicons
+* **Security:** Google reCAPTCHA v2 on signup
+* **Email:** PHPMailer (account verification + password reset)
 
 ---
 
