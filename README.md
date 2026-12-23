@@ -58,7 +58,9 @@ Data is deliberately split across three layers. MySQL/MariaDB does **not** hold 
 | **Browser localStorage** | Shopping cart (`pfrolex_cart`) and dark/light theme preference (`selected-theme`, `selected-icon`) — never sent to the server until checkout |
 
 ---
-
+<p align="center">
 <img width="1694" height="4207" alt="WholePage" src="https://github.com/user-attachments/assets/a5dfd00a-9d51-45a0-a37d-f28bc2269361" />
 
-![Demo GIF](https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcmh5MWhzN2kzMmo4Zmt2MDl6eDNrdzE2dWw3dXV2emM5c2dyeWM2bCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/bPXKfpvkn9tQc/giphy.gif)
+
+  <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcmh5MWhzN2kzMmo4Zmt2MDl6eDNrdzE2dWw3dXV2emM5c2dyeWM2bCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/bPXKfpvkn9tQc/giphy.gif" alt="Demo GIF" />
+</p>
